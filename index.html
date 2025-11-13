@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="download.png" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Calculadora de Carbono</title>
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <h1 style="text-align: center;">Calculadora de Carbono</h1>
+
+    <form action="/calcular" method="post">
+        <label>Tipo de cálculo:</label>
+        <select name="tipo" id="tipo" onchange="mostrarCampos()" required>
+            <option value="">Selecione...</option>
+            <option value="eletricidade">Eletricidade (kWh)</option>
+            <option value="combustivel">Combustível (litros)</option>
+            <option value="veiculo">Veículo (km)</option>
+            <option value="voo">Viagem Aérea (km)</option>
+            <option value="residuos">Resíduos (kg)</option>
+        </select>
+        <br><br>
+
+        <div id="extra"></div>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    <script>
+        function mostrarCampos() {
+            const tipo = document.getElementById('tipo').value;
+            const extra = document.getElementById('extra');
+            extra.innerHTML = '';
+
+            if (tipo === 'eletricidade') {
+                extra.innerHTML = `
+                    <label>Consumo (kWh):</label>
+                    <input name="valor" type="number" step="0.01" required><br>
+                    <label>Fator (opcional):</label>
+                    <input name="fator" type="number" step="0.001"><br>
+                `;
+            }
+            if (tipo === 'combustivel') {
+                extra.innerHTML = `
+                    <label>Tipo de combustível:</label>
+                    <select name="subtipo" required>
+                        <option value="">Selecione...</option>
+                        <option value="gasoline">Gasolina</option>
+                        <option value="diesel">Diesel</option>
+                        <option value="lpg">Gás (LPG)</option>
+                    </select><br>
+                    <label>Litros consumidos:</label>
+                    <input name="valor" type="number" step="0.01" required><br>
+                    <label>Fator (opcional):</label>
+                    <input name="fator" type="number" step="0.001"><br>
+                `;
+            }
+
+            if (tipo === 'veiculo') {
+                extra.innerHTML = `
+                    <label>Km rodados:</label>
+                    <input name="valor" type="number" step="0.1" required><br>
+                    <label>Consumo (L/100km):</label>
+                    <input name="consumo" type="number" step="0.1" required><br>
+                    <label>Tipo de combustível:</label>
+                    <select name="subtipo" required>
+                        <option value="">Selecione...</option>
+                        <option value="gasoline">Gasolina</option>
+                        <option value="diesel">Diesel</option>
+                        <option value="lpg">Gás (LPG)</option>
+                    </select><br>
+                    <label>Fator (opcional):</label>
+                    <input name="fator" type="number" step="0.001"><br>
+                `;
+            }
+
+            else if (tipo === 'voo') {
+                extra.innerHTML = `
+                    <label>Distância percorrida (km):</label>
+                    <input name="valor" type="number" step="0.1" required><br>
+
+                    <label>Tipo de voo:</label>
+                    <select name="subtipo" required>
+                        <option value="">Selecione...</option>
+                        <option value="curto">Curto alcance (até 1.000 km)</option>
+                        <option value="medio">Médio alcance (1.000-3.700 km)</option>
+                        <option value="longo">Longo alcance (acima de 3.700 km)</option>
+                    </select><br>
+
+                    <p style="font-size:0.9rem; color:#aaa; margin-top:5px;">
+                        ✈️ Use: curto (até 1.000 km), médio (1.000-3.700 km), longo (acima de 3.700 km).
+                    </p>
+
+                    <label>Fator (opcional):</label>
+                    <input name="fator" type="number" step="0.001"><br>
+                `;
+            }
+
+
+            if (tipo === 'residuos') {
+                extra.innerHTML = `
+                    <label>Quantidade (kg):</label>
+                    <input name="valor" type="number" step="0.01" required><br>
+                    <label>Fator (opcional):</label>
+                    <input name="fator" type="number" step="0.001"><br>
+                `;
+            }
+        }
+    </script>
+
+<!-- dicas -->
+<div style="display:flex; justify-content:center; gap:20px; margin-top:50px; flex-wrap:wrap;">
+
+    <!-- 1 -->
+    <div style="background:#1e1e1e; padding:20px; border-radius:15px; width:220px; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        <div style="font-size:2rem; margin-bottom:10px;">⚡</div>
+        <h3 style="margin-bottom:10px; color:#fff;">Residências</h3>
+        <p style="color:#ccc; font-size:0.9rem;">Use o consumo de eletricidade mensal.</p>
+    </div>
+
+    <!-- 2 -->
+    <div style="background:#1e1e1e; padding:20px; border-radius:15px; width:220px; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        <div style="font-size:2rem; margin-bottom:10px;">🚗</div>
+        <h3 style="margin-bottom:10px; color:#fff;">Veículos</h3>
+        <p style="color:#ccc; font-size:0.9rem;">Insira a quilometragem rodada no período.</p>
+    </div>
+
+    <!-- 3 -->
+    <div style="background:#1e1e1e; padding:20px; border-radius:15px; width:220px; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        <div style="font-size:2rem; margin-bottom:10px;">📊</div>
+        <h3 style="margin-bottom:10px; color:#fff;">Fatores customizados</h3>
+        <p style="color:#ccc; font-size:0.9rem;">Valores podem ser encontrados em relatórios oficiais (IEA, IPCC).</p>
+    </div>
+
+    <!-- explicação do por que usar -->
+<div style="background:#121212; padding:40px 20px; margin-top:50px; border-radius:15px; text-align:center; color:#fff; max-width:900px; margin-left:auto; margin-right:auto;">
+    <h3 style="font-size:1.8rem; margin-bottom:20px; color:#00ff99;">Por que calcular suas Emissões de carbono?</h3>
+    <p style="font-size:1rem; color:#ccc; line-height:1.6;">
+        Entender suas emissões de CO₂ é o primeiro passo para reduzir seu impacto ambiental.
+        Pequenas mudanças no consumo de energia, transporte e resíduos podem fazer uma grande diferença.
+    </p>
+    <p style="font-size:1rem; color:#ccc; line-height:1.6; margin-top:15px;">
+        Usar ferramentas como esta calculadora ajuda a conscientizar e planejar ações sustentáveis, contribuindo para um futuro mais verde.
+    </p>
+</div>
+
+</div>
+<script>
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let width, height;
+let particles = [];
+const particleCount = 50; // número de partículas
+const waveCount = 7; // número de ondas
+const green = 'rgba(0, 255, 128, 0.08)';
+
+function resizeCanvas() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// cria partículas leves
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: Math.random() * 2 + 1,
+    speedX: (Math.random() - 0.5) * 0.2,
+    speedY: (Math.random() - 0.5) * 0.2
+  });
+}
+
+let time = 0;
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+
+  // desenha ondas suaves
+  for (let i = 0; i < waveCount; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, height / 2);
+    for (let x = 0; x < width; x++) {
+      const y =
+        Math.sin((x + time * (0.2 + i * 0.05)) * 0.005) * (10 + i * 15) +
+        height / 2 +
+        Math.sin(time * 0.001 + i) * 20;
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = `rgba(0, 255, 128, ${0.04 + i * 0.02})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // desenha partículas
+  particles.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    if (p.x < 0 || p.x > width) p.speedX *= -1;
+    if (p.y < 0 || p.y > height) p.speedY *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0, 255, 128, 0.15)';
+    ctx.fill();
+  });
+
+  time += 0.5;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+<script>
+const tipoSelect = document.querySelector('select[name="tipo"]');
+const flightOptions = document.getElementById('flightOptions');
+
+if (tipoSelect) {
+    tipoSelect.addEventListener('change', () => {
+        if (tipoSelect.value === 'voo') {
+            flightOptions.style.display = 'block';
+        } else {
+            flightOptions.style.display = 'none';
+        }
+    });
+}
+</script>
+
+
+
+</body>
+</html>

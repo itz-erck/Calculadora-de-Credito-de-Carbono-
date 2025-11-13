@@ -1,0 +1,222 @@
+/* ESTILO GERAL */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at top left, #121620, #0a0d12 80%);
+  color: #f5f5f5;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/*  CABEÇALHO */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+  background: rgba(20, 25, 35, 0.8);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0, 255, 128, 0.2);
+  box-shadow: 0 0 15px rgba(0, 255, 128, 0.05);
+}
+
+header h1 {
+  color: #00ff80;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+header nav a {
+  color: #d1d1d1;
+  margin-left: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+header nav a:hover {
+  color: #00ff80;
+  text-shadow: 0 0 8px #00ff80;
+}
+
+/* CONTEÚDO */
+.container {
+  max-width: 1000px;
+  margin: 70px auto;
+  padding: 50px;
+  border-radius: 25px;
+  background: linear-gradient(180deg, #10141e 0%, #0c0f16 100%);
+  box-shadow: 0 0 40px rgba(0, 255, 128, 0.07);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 255, 128, 0.15), transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+/* TÍTULOS */
+h1, h2, h3 {
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+h1 span, h2 span, h3 span {
+  color: #00ff80;
+  text-shadow: 0 0 15px rgba(0, 255, 128, 0.6);
+}
+
+/* FORMULÁRIOS */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  z-index: 2;
+  position: relative;
+}
+
+label {
+  font-weight: 500;
+  color: #d7d7d7;
+}
+
+input, select {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1a1d27;
+  color: #f5f5f5;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  background: #232837;
+  border-color: #00ff80;
+  box-shadow: 0 0 12px rgba(0, 255, 128, 0.4);
+}
+
+/* BOTÕES */
+button, .btn {
+  padding: 14px 30px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #00ff80, #00cc66);
+  color: #0b0f14;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 128, 0.25);
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(0, 255, 128, 0.5);
+  background: linear-gradient(90deg, #00cc66, #00ff80);
+}
+
+/* RESULTADO */
+.resultado {
+  background: linear-gradient(180deg, #121621, #0e121b);
+  border-radius: 18px;
+  padding: 35px;
+  margin-top: 40px;
+  box-shadow: 0 0 30px rgba(0, 255, 128, 0.15);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.resultado h2 {
+  color: #00ff80;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.resultado p {
+  color: #dcdcdc;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RODAPÉ */
+footer {
+  background: #0a0d12;
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid rgba(0, 255, 128, 0.1);
+  color: #9fa6b2;
+  font-size: 0.9rem;
+}
+
+/* LINKS */
+a {
+  color: #00ff80;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #b3ffd9;
+  text-shadow: 0 0 8px rgba(0, 255, 128, 0.4);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .container {
+    margin: 30px 20px;
+    padding: 30px;
+  }
+
+  button, .btn {
+    width: 100%;
+  }
+}
+
+/* --- FUNDO ANIMADO (ONDAS + PARTÍCULAS) --- */
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: radial-gradient(circle at top left, #121620, #0a0d12 80%);
+  pointer-events: none;
+  opacity: 100; /* suaviza o fundo */
+}
